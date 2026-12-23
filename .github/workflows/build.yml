@@ -70,7 +70,7 @@ jobs:
           </manifest>
           EOF_4
           cat > app/src/main/res/values/strings.xml <<'EOF_5'
-          <resources><string name="app_name">DX1320 Reviewer</string></resources>
+          <resources><string name="app_name">DX1320</string></resources>
           EOF_5
           cat > app/src/main/res/values/themes.xml <<'EOF_6'
           <resources>
@@ -151,7 +151,7 @@ jobs:
               }
           }
           EOF_7
-      - name: Use .png as the app icon (if present)
+      - name: Use icon.png as the app icon (if present)
         run: |
           if [ -f icon.png ]; then
             mkdir -p app/src/main/res/mipmap-xxxhdpi
@@ -161,6 +161,6 @@ jobs:
       - run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: DX1320-Reviewer-APK
+          name: DX1320-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           
