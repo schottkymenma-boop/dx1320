@@ -74,7 +74,7 @@ jobs:
           EOF_5
           cat > app/src/main/res/values/themes.xml <<'EOF_6'
           <resources>
-              <style name="AppTheme" parent="android:Theme.DeviceDefault.DayNight">
+              <style name="AppTheme" parent="android:Theme.DeviceDefault.DayNight.NoActionBar">
                   <item name="android:statusBarColor">#FFFFFF</item>
                   <item name="android:navigationBarColor">#FFFFFF</item>
                   <item name="android:windowLightStatusBar">true</item>
@@ -163,4 +163,3 @@ jobs:
         with:
           name: DX1320-APK
           path: app/build/outputs/apk/debug/app-debug.apk
-          
