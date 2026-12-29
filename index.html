@@ -117,6 +117,10 @@ details[open]>*:not(summary){animation:up .2s ease-out}
 input[type=color]{width:46px;height:40px;padding:2px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
 :root[data-motion=off] *,:root[data-motion=off] *::before,:root[data-motion=off] *::after{animation:none!important;transition:none!important}
 @media(max-width:860px){.mseg{display:flex}.viewer[data-v=draw] .info{display:none}.viewer[data-v=info] .stage{display:none}}
+#sc.fit{touch-action:pan-y pinch-zoom}#sc{will-change:transform}
+.pager{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin:8px 0}.pager .bar{flex:1}
+@keyframes sn{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}@keyframes sp{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
+#main.slide-next{animation:sn .26s ease-out}#main.slide-prev{animation:sp .26s ease-out}
 </style><script>
 const PRESETS={ocean:{n:'Ocean',l:'#1553b6',d:'#7db4ff',a:'#ff6a00'},forest:{n:'Forest',l:'#1b7f3b',d:'#6fd48c',a:'#d97706'},violet:{n:'Violet',l:'#6d3fc4',d:'#b79bff',a:'#e11d74'},crimson:{n:'Crimson',l:'#b3261e',d:'#ff8d85',a:'#0b6bcb'},teal:{n:'Teal',l:'#0f766e',d:'#5eead4',a:'#f59e0b'},slate:{n:'Slate',l:'#334155',d:'#cbd5e1',a:'#0ea5e9'}};
 const DEF_S={theme:'system',preset:'ocean',cp:'',ca:'',size:1,motion:'auto'};
@@ -194,7 +198,7 @@ const R={study:studyHub,practice:practiceHub,more:settingsHub,settings:settingsH
 if(k.startsWith('g:'))groupPg(k.slice(2));else (R[k]||home)();buildNav();
 const t=($('#main h2')||{}).textContent||'DX1320';$('#atitle').textContent=ROOT.has(h)&&h!=='home'?t:(h==='home'?'DX1320':t);$('#back').style.display=ROOT.has(h)?'none':'';
 window.scrollTo(0,RESTORE?(SCR[h]||0):0);RESTORE=false;
-const mn=$('#main');mn.classList.remove('enter');void mn.offsetWidth;mn.classList.add('enter');mn.querySelectorAll('img').forEach(i=>i.decoding='async');clearTimeout(window._ld);window._ld=setTimeout(()=>mn.querySelectorAll('.fig img').forEach(i=>i.classList.add('ld')),1200)}
+const mn=$('#main');mn.classList.remove('enter','slide-next','slide-prev');void mn.offsetWidth;mn.classList.add(SLIDE?'slide-'+SLIDE:'enter');SLIDE=null;if(!h.startsWith('plate/'))stopAuto();mn.querySelectorAll('img').forEach(i=>i.decoding='async');clearTimeout(window._ld);window._ld=setTimeout(()=>mn.querySelectorAll('.fig img').forEach(i=>i.classList.add('ld')),1200)}
 document.addEventListener('load',e=>{if(e.target.tagName==='IMG')e.target.classList.add('ld')},true);
 function toast(m){let t=$('#toast');if(t)t.remove();t=document.createElement('div');t.id='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
 function confirmBox(msg,ok,cb){const d=document.createElement('div');d.className='mback';d.innerHTML=`<div class="modal" role="dialog" aria-modal="true"><p>${msg}</p><div class="row"><button id="mc">Cancel</button><button class="pri" id="mo">${ok}</button></div></div>`;document.body.appendChild(d);const x=()=>d.remove();d.querySelector('#mc').onclick=x;d.onclick=e=>{if(e.target===d)x()};d.querySelector('#mo').onclick=()=>{x();cb()};d.querySelector('#mo').focus()}
@@ -237,12 +241,27 @@ let Z=1,MODE='show';
 function plate(p){const pl=plateByP[p];if(!pl)return home();visit('p'+p);Z=1;MODE='show';ROTA=0;const idx=D.plates.indexOf(pl);
 const prev=D.plates[idx-1],next=D.plates[idx+1];
 $('#main').innerHTML=`<div class="row"><h2 style="margin:0">${esc(pl.label)}</h2><span class="pill">${D.groups[pl.g]}</span><span class="pill">PDF p. ${p}</span><span class="right"><button class="sm" ${prev?'':'disabled'} onclick="location.hash='plate/${prev?prev.p:0}'">← Prev</button> <button class="sm" ${next?'':'disabled'} onclick="location.hash='plate/${next?next.p:0}'">Next →</button></span></div>
-${pl.note?`<div class="warn"><b>Scan note:</b> ${esc(pl.note)}</div>`:''}<div class="seg mseg"><button class="on" onclick="pv('draw',this)">Drawing</button><button onclick="pv('info',this)">Parts &amp; details</button></div><div class="viewer" data-v="draw"><div class="stage"><div class="toolbar"><button class="sm" onclick="zoom(.8)">−</button><button class="sm" onclick="zoom(1.25)">+</button><button class="sm" onclick="zoomTo(1)">Fit</button><button class="sm" onclick="zoomTo(2)">200%</button>${hasHS(p)?'':'<button class="sm" onclick="rotImg()">⟳ Rotate 90°</button>'}
+${pl.note?`<div class="warn"><b>Scan note:</b> ${esc(pl.note)}</div>`:''}<div class="seg mseg"><button class="on" onclick="pv('draw',this)">Drawing</button><button onclick="pv('info',this)">Parts &amp; details</button></div><div class="viewer" data-v="draw"><div class="stage"><div class="toolbar"><button class="sm" onclick="zoom(.8)">−</button><button class="sm" onclick="zoom(1.25)">+</button><button class="sm" onclick="zoomTo(1)">Fit</button><button class="sm" onclick="zoomTo(2)">200%</button>${hasHS(p)?'':'<button class="sm" onclick="rotImg()">⟳ Rotate 90°</button>'}<button class="sm" id="bAuto" onclick="autoPlay()">▶ Auto</button>
 ${hasHS(p)?`<button class="sm pri" id="bShow" onclick="setMode('show')">Labels visible</button><button class="sm" id="bHide" onclick="setMode('hid')">Hide labels (test me)</button><button class="sm" onclick="setMode('rev')">Reveal all</button>`:'<span class="mut">No click-to-reveal map for this plate: read the labels on the scan against the list.</span>'}</div>
-<div class="scroll" id="sc"><div class="fig" id="fig" style="width:100%"><img src="${IMG[p]}" alt="Drawing plate ${esc(pl.label)}">${hotHTML(p)}</div></div>
+<div class="pager"><span>${idx+1} / ${D.plates.length}</span><div class="bar"><i style="width:${(idx+1)/D.plates.length*100}%"></i></div><span>swipe ↔</span></div><div class="scroll fit" id="sc"><div class="fig" id="fig" style="width:100%"><img src="${IMG[p]}" alt="Drawing plate ${esc(pl.label)}">${hotHTML(p)}</div></div>
 <div id="tip" class="card" style="display:none"></div></div>
 <div class="info" id="info">${plateInfo(pl)}</div></div>`;
-document.querySelectorAll('.hs').forEach(h=>h.addEventListener('click',e=>hsClick(p,+h.dataset.i)))}
+document.querySelectorAll('.hs').forEach(h=>h.addEventListener('click',e=>hsClick(p,+h.dataset.i)));bindSwipe(idx);[prev,next].forEach(n=>{if(n)setTimeout(()=>{const i=new Image();i.src=IMG[n.p]},400)});if(AUTO)$('#bAuto').textContent='⏸ Stop'}
+
+function goPlate(dir){const m=location.hash.match(/^#plate\/(\d+)/);if(!m)return false;const i=D.plates.indexOf(plateByP[m[1]]),n=D.plates[i+(dir==='next'?1:-1)];if(!n)return false;SLIDE=dir;location.hash='plate/'+n.p;return true}
+function bindSwipe(idx){const sc=$('#sc');let st=null;
+sc.addEventListener('touchstart',e=>{if(Z>1.01||e.touches.length!==1){st=null;return}st={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),lock:null,dx:0}},{passive:true});
+sc.addEventListener('touchmove',e=>{if(!st||e.touches.length!==1)return;const dx=e.touches[0].clientX-st.x,dy=e.touches[0].clientY-st.y;
+if(!st.lock&&(Math.abs(dx)>8||Math.abs(dy)>8))st.lock=Math.abs(dx)>Math.abs(dy)*1.2?'h':'v';if(st.lock!=='h')return;
+const has=dx<0?D.plates[idx+1]:D.plates[idx-1];st.dx=has?dx:dx*.25;sc.style.transition='none';sc.style.transform='translateX('+st.dx+'px)';sc.style.opacity=1-Math.min(.5,Math.abs(st.dx)/600)},{passive:true});
+const end=()=>{if(!st||st.lock!=='h'){st=null;return}const dx=st.dx,v=Math.abs(dx)/Math.max(1,Date.now()-st.t);st=null;
+const dir=dx<0?'next':'prev',has=dir==='next'?D.plates[idx+1]:D.plates[idx-1];
+if(has&&(Math.abs(dx)>70||v>.5)){sc.style.transition='transform .18s ease-in,opacity .18s';sc.style.transform='translateX('+(dx<0?'-':'')+'110%)';sc.style.opacity=0;setTimeout(()=>goPlate(dir),150)}
+else{sc.style.transition='transform .25s cubic-bezier(.2,.8,.3,1),opacity .25s';sc.style.transform='';sc.style.opacity=''}};
+sc.addEventListener('touchend',end);sc.addEventListener('touchcancel',end)}
+function stopAuto(){if(AUTO){clearInterval(AUTO);AUTO=null}const b=$('#bAuto');if(b)b.textContent='▶ Auto'}
+function autoPlay(){if(AUTO){stopAuto();return}AUTO=setInterval(()=>{if(!location.hash.startsWith('#plate/')||!goPlate('next'))stopAuto()},5000);$('#bAuto').textContent='⏸ Stop';toast('Auto-advancing every 5 seconds')}
+document.addEventListener('keydown',e=>{if(!location.hash.startsWith('#plate/')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'){goPlate('next')}else if(e.key==='ArrowLeft'){goPlate('prev')}});
 function hotHTML(p){const hs=D.hs[p]||[];return hs.map((h,i)=>{const w=Math.max(22,h[0].length*7+16);return `<div class="hs show" data-i="${i}" style="left:${h[1]/8.5}%;top:${h[2]/11}%;width:${w/8.5}%;height:${20/11}%" title="Click to identify"></div>`}).join('')}
 function setMode(m){MODE=m;const p=+location.hash.split('/')[1];document.querySelectorAll('.hs').forEach(h=>{h.className='hs '+(m==='hid'?'hid':m==='rev'?'rev':'show');h.textContent=m==='hid'?'?':m==='rev'?D.hs[p][+h.dataset.i][0]:''});
 $('#bShow')&&($('#bShow').className='sm'+(m==='show'?' pri':''));$('#bHide')&&($('#bHide').className='sm'+(m==='hid'?' pri':''));$('#tip').style.display='none'}
@@ -254,10 +273,10 @@ let t=`<b class="code">${esc(h[0])}</b> — this label refers to ${parts.length>
 parts.forEach(c=>{const ds=descFor(p,c);t+=`<li><span class="code">${esc(c)}</span>: ${ds.length?ds.map(d=>esc(d.desc)+(d.qty?` <span class="mut">(qty ${esc(d.qty)})</span>`:'')).join(' <b>/</b> '):'<span class="mut">not in this assembly’s typed list — see the list image</span>'}</li>`});
 $('#tip').innerHTML=t+'</ul>';$('#tip').style.display='block';
 PR.id['p'+p+':'+i]=(PR.id['p'+p+':'+i]||0)+1;save()}
-let ROTA=0;function rotImg(){const p=location.hash.split('/')[1];const im=document.querySelector('#fig img');ROTA=(ROTA+90)%360;const o=new Image();o.onload=()=>{const sw=ROTA%180?o.height:o.width,sh=ROTA%180?o.width:o.height;const c=document.createElement('canvas');c.width=sw;c.height=sh;const x=c.getContext('2d');x.translate(sw/2,sh/2);x.rotate(ROTA*Math.PI/180);x.drawImage(o,-o.width/2,-o.height/2);im.src=c.toDataURL('image/jpeg',.85)};o.src=IMGRAW[p]}
+let SLIDE=null,AUTO=null;let ROTA=0;function rotImg(){const p=location.hash.split('/')[1];const im=document.querySelector('#fig img');ROTA=(ROTA+90)%360;const o=new Image();o.onload=()=>{const sw=ROTA%180?o.height:o.width,sh=ROTA%180?o.width:o.height;const c=document.createElement('canvas');c.width=sw;c.height=sh;const x=c.getContext('2d');x.translate(sw/2,sh/2);x.rotate(ROTA*Math.PI/180);x.drawImage(o,-o.width/2,-o.height/2);im.src=c.toDataURL('image/jpeg',.85)};o.src=IMGRAW[p]}
 function pv(v,b){document.querySelector('.viewer').dataset.v=v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
 function zoom(f){zoomTo(Math.min(5,Math.max(.5,Z*f)))}
-function zoomTo(z){Z=z;$('#fig').style.width=(z*100)+'%'}
+function zoomTo(z){Z=z;$('#sc').classList.toggle('fit',z<=1.01);$('#fig').style.width=(z*100)+'%'}
 function plateInfo(pl){let h='';const ls=listsOf(pl);
 if(D.lim[pl.p])h+=`<div class="card"><b>Design limits printed on the drawing</b><br>${esc(D.lim[pl.p])}</div>`;
 if(pl.p2){h+=`<div class="warn">Title from OCR of the scan — unverified. No materials list has been transcribed for this page; read the lists/tables on the scan itself.</div>`;if(pl.ocr&&pl.ocr.trim().length>20)h+=`<details class="card"><summary>OCR text layer of this page (noisy, unverified)</summary><pre style="white-space:pre-wrap;font-size:.8em">${esc(pl.ocr)}</pre></details>`}else if(!ls.length)h+=`<div class="warn">No separate materials list page follows this plate (the list may be printed on the plate itself — read it on the scan — or in a part of the PDF not provided).</div>`;
