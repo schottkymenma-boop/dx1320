@@ -74,7 +74,8 @@ jobs:
           EOF_5
           cat > app/src/main/res/values/themes.xml <<'EOF_6'
           <resources>
-              <style name="AppTheme" parent="android:Theme.DeviceDefault.DayNight.NoActionBar">
+              <style name="AppTheme" parent="android:Theme.DeviceDefault.DayNight">
+              <item name="android:windowActionBar">false</item><item name="android:windowNoTitle">true</item>
                   <item name="android:statusBarColor">#FFFFFF</item>
                   <item name="android:navigationBarColor">#FFFFFF</item>
                   <item name="android:windowLightStatusBar">true</item>
