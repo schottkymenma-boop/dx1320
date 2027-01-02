@@ -79,7 +79,7 @@ svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stro
 h2{font-size:21px}
 .stage,.info{flex:1 1 100%;min-width:0}
 .scroll{max-height:70vh;-webkit-overflow-scrolling:touch}
-.grid{grid-template-columns:repeat(2,1fr)}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 table{font-size:14px}
 }
 
@@ -122,6 +122,7 @@ html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}#sc.fit{touch-a
 @keyframes sn{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}@keyframes sp{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
 #main.slide-next{animation:sn .26s ease-out}#main.slide-prev{animation:sp .26s ease-out}
 #sc{position:relative}.fig.sl{position:absolute;top:0;left:0;will-change:transform}#fig{will-change:transform}
+.grid>*,.hub>*{min-width:0}.tile{min-width:0;max-width:100%;overflow:hidden;overflow-wrap:anywhere}.tile .pill{max-width:100%}html,body{overflow-x:hidden;max-width:100%}#main{overflow-x:clip}
 </style><script>
 const PRESETS={ocean:{n:'Ocean',l:'#1553b6',d:'#7db4ff',a:'#ff6a00'},forest:{n:'Forest',l:'#1b7f3b',d:'#6fd48c',a:'#d97706'},violet:{n:'Violet',l:'#6d3fc4',d:'#b79bff',a:'#e11d74'},crimson:{n:'Crimson',l:'#b3261e',d:'#ff8d85',a:'#0b6bcb'},teal:{n:'Teal',l:'#0f766e',d:'#5eead4',a:'#f59e0b'},slate:{n:'Slate',l:'#334155',d:'#cbd5e1',a:'#0ea5e9'}};
 const DEF_S={theme:'system',preset:'ocean',cp:'',ca:'',size:1,motion:'auto'};
