@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>DX1320</title>
 <style>
 :root{--bg:#f4f6fa;--panel:#fff;--ink:#17202e;--mute:#5b6678;--line:#e1e6ee;--acc:#1553b6;--acc2:#e7eefb;--ok:#1b7f3b;--okbg:#e5f5ea;--bad:#b3261e;--badbg:#fdeceb;--warn:#8a5a00;--warnbg:#fff4d6;--hl:#ff6a00}
@@ -117,7 +117,7 @@ details[open]>*:not(summary){animation:up .2s ease-out}
 input[type=color]{width:46px;height:40px;padding:2px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
 :root[data-motion=off] *,:root[data-motion=off] *::before,:root[data-motion=off] *::after{animation:none!important;transition:none!important}
 @media(max-width:860px){.mseg{display:flex}.viewer[data-v=draw] .info{display:none}.viewer[data-v=info] .stage{display:none}}
-#sc.fit{touch-action:pan-y pinch-zoom}#sc{will-change:transform}
+html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}#sc.fit{touch-action:pan-y}#sc:not(.fit){touch-action:pan-x pan-y}#sc{will-change:transform}
 .pager{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin:8px 0}.pager .bar{flex:1}
 @keyframes sn{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}@keyframes sp{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
 #main.slide-next{animation:sn .26s ease-out}#main.slide-prev{animation:sp .26s ease-out}
@@ -276,7 +276,12 @@ CURP=n.p;MODE='show';ROTA=0;const k=D.plates.indexOf(n);preDec(D.plates[k-1]);pr
 function cancelDrag(d){const sc=$('#sc'),old=$('#fig');old.style.transition='transform .25s cubic-bezier(.22,.8,.3,1)';old.style.transform='translateX(0)';if(d.fig){d.fig.style.transition=old.style.transition;d.fig.style.transform=`translateX(${d.sign*sc.clientWidth}px)`}
 setTimeout(()=>{if(d.fig)d.fig.remove();old.style.transition='';old.style.transform='';sc.style.overflow=''},260)}
 function goPlate(dir){if(!location.hash.startsWith('#plate/'))return false;const i=D.plates.indexOf(plateByP[CURP]);if(!D.plates[i+(dir==='next'?1:-1)])return false;slidePlate(dir);return true}
-function bindSwipe(){const sc=$('#sc');let st=null;
+function bindSwipe(){const sc=$('#sc');let st=null;let pz=null;
+const dist=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+sc.addEventListener('touchstart',e=>{if(e.touches.length===2&&!BUSY){const r=sc.getBoundingClientRect(),f=$('#fig'),cx=(e.touches[0].clientX+e.touches[1].clientX)/2-r.left,cy=(e.touches[0].clientY+e.touches[1].clientY)/2-r.top;
+pz={d0:dist(e),z0:Z,cx,cy,px:(sc.scrollLeft+cx)/f.offsetWidth,py:(sc.scrollTop+cy)/f.offsetHeight};sc.querySelectorAll('.fig.sl').forEach(x=>x.remove());$('#fig').style.transform='';$('#fig').style.transition=''}},{passive:true});
+sc.addEventListener('touchmove',e=>{if(!pz||e.touches.length!==2)return;e.preventDefault();const z=Math.min(5,Math.max(1,pz.z0*dist(e)/pz.d0));zoomTo(z);const f=$('#fig');sc.scrollLeft=pz.px*f.offsetWidth-pz.cx;sc.scrollTop=pz.py*f.offsetHeight-pz.cy},{passive:false});
+sc.addEventListener('touchend',e=>{if(pz&&e.touches.length<2){pz=null;if(Z<1.08)zoomTo(1)}});
 sc.addEventListener('touchstart',e=>{if(BUSY||Z>1.01||e.touches.length!==1){st=null;return}sc.querySelectorAll('.fig.sl').forEach(f=>f.remove());st={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),lock:null,dx:0,sign:0,fig:null}},{passive:true});
 sc.addEventListener('touchmove',e=>{if(!st||e.touches.length!==1)return;const dx=e.touches[0].clientX-st.x,dy=e.touches[0].clientY-st.y;
 if(!st.lock&&(Math.abs(dx)>8||Math.abs(dy)>8))st.lock=Math.abs(dx)>Math.abs(dy)*1.2?'h':'v';if(st.lock!=='h')return;
