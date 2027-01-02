@@ -102,7 +102,7 @@ details[open]>*:not(summary){animation:up .2s ease-out}
 .seg{display:flex;gap:2px;background:var(--acc2);padding:3px;border-radius:12px;margin:6px 0}
 .seg button{flex:1;border:0;background:transparent;border-radius:9px;min-height:38px;padding:6px 8px;font-weight:600;color:var(--mute)}
 .seg button.on{background:var(--panel);color:var(--acc);box-shadow:0 1px 3px #0003}
-.mseg{display:none}
+
 .swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
 .sw{display:flex;align-items:center;gap:10px;text-align:left;border-radius:14px;padding:10px 12px}
 .sw.on{border:2px solid var(--acc);background:var(--acc2)}.sw i{width:18px;height:18px;border-radius:50%;display:inline-block;border:1px solid #0003}
@@ -116,13 +116,15 @@ details[open]>*:not(summary){animation:up .2s ease-out}
 .stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 14px}.stat b{font-size:24px;display:block;color:var(--acc);line-height:1.1}.stat span{font-size:13px;color:var(--mute)}
 input[type=color]{width:46px;height:40px;padding:2px;border-radius:10px;border:1px solid var(--line);background:var(--panel)}
 :root[data-motion=off] *,:root[data-motion=off] *::before,:root[data-motion=off] *::after{animation:none!important;transition:none!important}
-@media(max-width:860px){.mseg{display:flex}.viewer[data-v=draw] .info{display:none}.viewer[data-v=info] .stage{display:none}}
+.mseg{display:flex}.v3d{display:none;flex:1 1 100%;min-width:0}.viewer[data-v="3d"] .stage,.viewer[data-v="3d"] .info{display:none}.viewer[data-v="3d"] .v3d{display:block}.v3d{--bg:#f4f6fa;--panel:#fff;--ink:#17202e;--mute:#5b6678;--line:#e1e6ee;--ok:#1b7f3b;--okbg:#e5f5ea;--bad:#b3261e;--badbg:#fdeceb;--warn:#8a5a00;--warnbg:#fff4d6;--acc:var(--accl,#1553b6);--on:var(--onl,#fff);--acc2:color-mix(in srgb,var(--accl,#1553b6) 13%,#fff);color-scheme:light;color:var(--ink);background:#f4f6fa;border-radius:16px;padding:10px;margin-top:8px}.v3box{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:radial-gradient(circle at 50% 35%,var(--panel),var(--acc2));margin:8px 0}#v3cv{display:block;touch-action:none;width:100%}
+@media(max-width:860px){.viewer[data-v=draw] .info{display:none}.viewer[data-v=info] .stage{display:none}}
 html,body{touch-action:pan-x pan-y;-webkit-text-size-adjust:100%}#sc.fit{touch-action:pan-y}#sc:not(.fit){touch-action:pan-x pan-y}#sc{will-change:transform}
 .pager{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);margin:8px 0}.pager .bar{flex:1}
 @keyframes sn{from{opacity:0;transform:translateX(48px)}to{opacity:1;transform:none}}@keyframes sp{from{opacity:0;transform:translateX(-48px)}to{opacity:1;transform:none}}
 #main.slide-next{animation:sn .26s ease-out}#main.slide-prev{animation:sp .26s ease-out}
 #sc{position:relative}.fig.sl{position:absolute;top:0;left:0;will-change:transform}#fig{will-change:transform}
 .grid>*,.hub>*{min-width:0}.tile{min-width:0;max-width:100%;overflow:hidden;overflow-wrap:anywhere}.tile .pill{max-width:100%}html,body{overflow-x:hidden;max-width:100%}#main{overflow-x:clip}
+.chip.pri .code,button.pri .code{color:inherit}
 </style><script>
 const PRESETS={ocean:{n:'Ocean',l:'#1553b6',d:'#7db4ff',a:'#ff6a00'},forest:{n:'Forest',l:'#1b7f3b',d:'#6fd48c',a:'#d97706'},violet:{n:'Violet',l:'#6d3fc4',d:'#b79bff',a:'#e11d74'},crimson:{n:'Crimson',l:'#b3261e',d:'#ff8d85',a:'#0b6bcb'},teal:{n:'Teal',l:'#0f766e',d:'#5eead4',a:'#f59e0b'},slate:{n:'Slate',l:'#334155',d:'#cbd5e1',a:'#0ea5e9'}};
 const DEF_S={theme:'system',preset:'ocean',cp:'',ca:'',size:1,motion:'auto'};
@@ -133,7 +135,7 @@ function lum(h){const n=parseInt(h.slice(1),16),f=v=>{v/=255;return v<=.03928?v/
 function applyTheme(){const R=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)').matches;
 const t=S.theme==='system'?(mq?'dark':'light'):S.theme;R.dataset.theme=t;const dark=t==='dark'||t==='black';
 const P=PRESETS[S.preset]||PRESETS.ocean;const pr=/^#[0-9a-f]{6}$/i.test(S.cp)?S.cp:(dark?P.d:P.l);const ac=/^#[0-9a-f]{6}$/i.test(S.ca)?S.ca:P.a;
-const st=R.style;st.setProperty('--acc',pr);st.setProperty('--hl',ac);st.setProperty('--on',lum(pr)>.45?'#111':'#fff');st.setProperty('--acc2','color-mix(in srgb,'+pr+' 13%,var(--panel))');st.setProperty('--fs',S.size);
+const st=R.style;st.setProperty('--acc',pr);st.setProperty('--hl',ac);st.setProperty('--on',lum(pr)>.45?'#111':'#fff');st.setProperty('--acc2','color-mix(in srgb,'+pr+' 13%,var(--panel))');st.setProperty('--fs',S.size);const al=/^#[0-9a-f]{6}$/i.test(S.cp)&&lum(S.cp)<.6?S.cp:P.l;st.setProperty('--accl',al);st.setProperty('--onl',lum(al)>.45?'#111':'#fff');
 const off=S.motion==='off'||(S.motion==='auto'&&matchMedia('(prefers-reduced-motion: reduce)').matches);R.dataset.motion=off?'off':'on'}
 applyTheme();
 try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(S.theme==='system')applyTheme()})}catch(e){}
@@ -250,16 +252,16 @@ function mkFig(n,w){const f=document.createElement('div');f.className='fig';f.st
 function plate(p){const pl=plateByP[p];if(!pl)return home();visit('p'+p);Z=1;MODE='show';ROTA=0;CURP=+p;BUSY=false;PEND=[];const idx=D.plates.indexOf(pl);
 const prev=D.plates[idx-1],next=D.plates[idx+1];
 $('#main').innerHTML=`<div class="row"><h2 id="pT" style="margin:0">${esc(pl.label)}</h2><span class="pill" id="pG">${D.groups[pl.g]}</span><span class="pill" id="pP">PDF p. ${p}</span><span class="right"><button class="sm" id="bPrev" ${prev?'':'disabled'} onclick="goPlate('prev')">← Prev</button> <button class="sm" id="bNext" ${next?'':'disabled'} onclick="goPlate('next')">Next →</button></span></div>
-<div id="pN">${noteHTML(pl)}</div><div class="seg mseg"><button class="on" onclick="pv('draw',this)">Drawing</button><button onclick="pv('info',this)">Parts &amp; details</button></div><div class="viewer" data-v="draw"><div class="stage"><div class="toolbar" id="tb">${toolbarHTML(p)}</div>
+<div id="pN">${noteHTML(pl)}</div><div class="seg mseg"><button class="on" onclick="pv('draw',this)">Drawing</button><button onclick="pv('info',this)">Parts &amp; details</button><button onclick="pv('3d',this)">3D</button></div><div class="viewer" data-v="draw"><div class="stage"><div class="toolbar" id="tb">${toolbarHTML(p)}</div>
 <div class="pager" id="pg">${pagerHTML(idx)}</div><div class="scroll fit" id="sc"><div class="fig" id="fig" style="width:100%"><img src="${IMG[p]}" alt="Drawing plate ${esc(pl.label)}">${hotHTML(p)}</div></div>
 <div id="tip" class="card" style="display:none"></div></div>
-<div class="info" id="info">${plateInfo(pl)}</div></div>`;
+<div class="info" id="info">${plateInfo(pl)}</div><div class="v3d" id="v3"></div></div>`;
 document.querySelectorAll('.hs').forEach(h=>h.addEventListener('click',e=>hsClick(p,+h.dataset.i)));bindSwipe();setTimeout(()=>{preDec(prev);preDec(next)},300)}
 function applyPlateText(n){const idx=D.plates.indexOf(n);visit('p'+n.p);LAST.study='plate/'+n.p;
 $('#pT').textContent=n.label;$('#pG').textContent=D.groups[n.g];$('#pP').textContent='PDF p. '+n.p;
 $('#bPrev').disabled=!D.plates[idx-1];$('#bNext').disabled=!D.plates[idx+1];$('#pN').innerHTML=noteHTML(n);
 $('#tb').innerHTML=toolbarHTML(n.p);$('#pg').innerHTML=pagerHTML(idx);$('#info').innerHTML=plateInfo(n);$('#tip').style.display='none';
-$('#atitle').textContent=n.label;history.replaceState(null,'','#plate/'+n.p)}
+if($('.viewer').dataset.v==='3d'&&V3.cv)v3Load(n);$('#atitle').textContent=n.label;history.replaceState(null,'','#plate/'+n.p)}
 const FQ=['#pT','#pG','#pP','#info','#tb','#pN'];
 function fadeSwap(n){const els=FQ.map(q=>$(q));els.forEach(e=>{e.style.transition='opacity .14s';e.style.opacity=0});
 setTimeout(()=>{applyPlateText(n);const e2=FQ.map(q=>$(q));e2.forEach(e=>{e.style.opacity=0;void e.offsetWidth;e.style.transition='opacity .18s';e.style.opacity=1});setTimeout(()=>e2.forEach(e=>{e.style.transition='';e.style.opacity=''}),220)},140)}
@@ -295,6 +297,214 @@ sc.addEventListener('touchend',end);sc.addEventListener('touchcancel',end)}
 function stopAuto(){if(AUTO){clearInterval(AUTO);AUTO=null}const b=$('#bAuto');if(b)b.textContent='▶ Auto'}
 function autoPlay(){if(AUTO){stopAuto();return}AUTO=setInterval(()=>{if(!location.hash.startsWith('#plate/')||!goPlate('next'))stopAuto()},5000);$('#bAuto').textContent='⏸ Stop';toast('Auto-advancing every 5 seconds')}
 document.addEventListener('keydown',e=>{if(!location.hash.startsWith('#plate/')||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==='ArrowRight'){goPlate('next')}else if(e.key==='ArrowLeft'){goPlate('prev')}});
+/* ================= 3D viewer (own engine, no libraries) =================
+   Units: inches. x = across the crossarm, y = up (pole top = 0), z = toward the viewer (front).
+   The component SET and QUANTITIES come from the plate's typed materials list; positions/shapes are estimated. */
+const V3={yaw:-.55,pitch:.3,dist:250,tx:0,ty:-38,tz:0,tgt:null,meshes:[],lab:true,hl:null,cv:null,ctx:null,w:0,h:0,dirty:true,raf:0,p:0,asm:0,draw:[],vy:0,vp:0};
+const MAT={wood:'#c9a16a',porc:'#dcd6c8',steel:'#7b8794',wire:'#2a2f36',dark:'#4b5563',ctx:'#b7a98f'};
+const _v={sub:(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],add:(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]],mul:(a,k)=>[a[0]*k,a[1]*k,a[2]*k],dot:(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+cross:(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],len:a=>Math.hypot(a[0],a[1],a[2]),nrm:a=>{const l=Math.hypot(a[0],a[1],a[2])||1;return[a[0]/l,a[1]/l,a[2]/l]}};
+/* frustum/cylinder between points a,b (radii r0,r1) */
+function cyl(a,b,r0,r1,n=10,caps=true){const d=_v.nrm(_v.sub(b,a));let u=_v.cross(d,Math.abs(d[1])<.9?[0,1,0]:[1,0,0]);u=_v.nrm(u);const w=_v.cross(d,u),P=[];
+const ring=(c,r)=>{const o=[];for(let i=0;i<n;i++){const t=i/n*Math.PI*2;o.push([c[0]+r*(u[0]*Math.cos(t)+w[0]*Math.sin(t)),c[1]+r*(u[1]*Math.cos(t)+w[1]*Math.sin(t)),c[2]+r*(u[2]*Math.cos(t)+w[2]*Math.sin(t))])}return o};
+const A=ring(a,r0),B=ring(b,r1);for(let i=0;i<n;i++){const j=(i+1)%n,t=(i+.5)/n*Math.PI*2;P.push({v:[A[i],A[j],B[j],B[i]],n:[u[0]*Math.cos(t)+w[0]*Math.sin(t),u[1]*Math.cos(t)+w[1]*Math.sin(t),u[2]*Math.cos(t)+w[2]*Math.sin(t)]})}
+if(caps){if(r0>0)P.push({v:A.slice().reverse(),n:[-d[0],-d[1],-d[2]]});if(r1>0)P.push({v:B,n:d})}return P}
+/* box: center c, half sizes via axes (ax,ay,az unit vectors) and sizes s */
+function box(c,s,ax=[1,0,0],ay=[0,1,0],az=[0,0,1]){const h=[s[0]/2,s[1]/2,s[2]/2],P=[];const pt=(i,j,k)=>[c[0]+ax[0]*h[0]*i+ay[0]*h[1]*j+az[0]*h[2]*k,c[1]+ax[1]*h[0]*i+ay[1]*h[1]*j+az[1]*h[2]*k,c[2]+ax[2]*h[0]*i+ay[2]*h[1]*j+az[2]*h[2]*k];
+const F=(n,q)=>P.push({v:q,n});
+F(az,[pt(-1,-1,1),pt(1,-1,1),pt(1,1,1),pt(-1,1,1)]);F(_v.mul(az,-1),[pt(1,-1,-1),pt(-1,-1,-1),pt(-1,1,-1),pt(1,1,-1)]);
+F(ax,[pt(1,-1,1),pt(1,-1,-1),pt(1,1,-1),pt(1,1,1)]);F(_v.mul(ax,-1),[pt(-1,-1,-1),pt(-1,-1,1),pt(-1,1,1),pt(-1,1,-1)]);
+F(ay,[pt(-1,1,1),pt(1,1,1),pt(1,1,-1),pt(-1,1,-1)]);F(_v.mul(ay,-1),[pt(-1,-1,-1),pt(1,-1,-1),pt(1,-1,1),pt(-1,-1,1)]);return P}
+/* beam between two points with cross-section w x t (t along the normal direction given) */
+function beam(a,b,w,t,up=[0,0,1]){const d=_v.nrm(_v.sub(b,a));let u=_v.nrm(_v.cross(up,d));const nn=_v.nrm(_v.cross(d,u));return box(_v.mul(_v.add(a,b),.5),[_v.len(_v.sub(b,a)),w,t],d,u,nn)}
+const INS=[[0,.8,2.2,2.4],[.8,1.6,2.4,3.6],[1.6,2,3.6,3.6],[2,3.2,2.6,2.6],[3.2,3.6,3.3,3.3],[3.6,4.8,2.4,2],[4.8,6.5,2,1.6],[6.5,7.2,2,2]];
+function pinIns(x,y,z){let P=[];INS.forEach(s=>P=P.concat(cyl([x,y+s[0],z],[x,y+s[1],z],s[2],s[3],12,false)));P=P.concat(cyl([x,y,z],[x,y+.01,z],2.2,0,12,true));return P}
+function discString(a,dir,n,r){let P=[];const L=6*n;for(let i=0;i<n;i++){const s=_v.add(a,_v.mul(dir,i*6)),e=_v.add(a,_v.mul(dir,i*6+6));P=P.concat(cyl(s,_v.add(s,_v.mul(dir,1.2)),r*.5,r*.55,8,false),cyl(_v.add(s,_v.mul(dir,1.2)),_v.add(s,_v.mul(dir,2)),r,r,12,true),cyl(_v.add(s,_v.mul(dir,2)),e,r*.55,r*.45,8,true))}return P}
+const num=s=>{s=String(s||'').replace(/[^0-9 \/]/g,' ').trim();const m=s.match(/(\d+)\s+(\d+)\/(\d+)|(\d+)\/(\d+)|(\d+)/);if(!m)return 0;return m[1]?(+m[1]+ +m[2]/+m[3]):m[4]?+m[4]/+m[5]:+m[6]};
+function parseArm(d){let len=96,th=3.625,ht=4.625;const m=d.match(/(\d+(?:\s\d+\/\d+)?)"\s*x\s*(\d+(?:\s\d+\/\d+)?)"\s*x\s*(\d+)['’]\s*-?\s*(\d+)?/i);if(m){th=num(m[1]);ht=num(m[2]);len=+m[3]*12+(+m[4]||0)}const e=/req/i.test(d)&&!m;return{len,th,ht,est:!m||e}}
+function classify(d){d=d.toLowerCase();
+if(/letters|nails/.test(d))return'skip';if(/pin/.test(d)&&/crossarm/.test(d)&&!/^crossarm/.test(d))return'xpin';if(/steel crossarm pin/.test(d))return'xpin';if(/crossarm/.test(d))return'arm';
+if(/pole top/.test(d)&&/pin/.test(d))return'toppin';if(/bracket/.test(d)&&/pole top/.test(d))return'skip';
+if(/insulator/.test(d)&&/pin type/.test(d))return'pinins';if(/spool/.test(d))return'spool';if(/suspension clamp/.test(d))return'skip';if(/insulator/.test(d)&&/suspension/.test(d))return'susp';
+if(/brace/.test(d))return'brace';if(/shackle/.test(d))return'shackle';if(/deadend assembly|angle assembly/.test(d))return/neutral/.test(d)?'dendN':'dendP';
+if(/offset/.test(d)&&/bracket/.test(d))return'nbr';if(/rigid|clevis/.test(d)&&/bracket/.test(d)&&!/bolt/.test(d))return'cbr';if(/swinging angle bracket/.test(d))return'skip';
+if(/spacer/.test(d))return'spacer';if(/lag screw|screw, lag|screw lag/.test(d))return'lag';if(/locknut|nut/.test(d)&&!/bolt/.test(d))return'nut';
+if(/washer/.test(d))return/spring/.test(d)?'wsp':/round/.test(d)?'wrd':'wsq';
+if(/bolt/.test(d))return/eye|clevis/.test(d)?'ebolt':'bolt';if(/eyenut/.test(d))return'nut';if(/connector|jumper|lead/.test(d))return'skip';if(/extension link/.test(d))return'skip';return'skip'}
+/* Build the model for one assembly (list of items) */
+function build3D(items,opt){opt=opt||{};const M=[],shown={},est=new Set();const it=[];items.forEach(x=>{const q=parseInt(x.qty)||0;it.push({c:x.code,d:x.desc,q,k:classify(x.desc)})});
+const by=k=>it.filter(x=>x.k===k),qty=k=>by(k).reduce((a,x)=>a+x.q,0),one=k=>by(k)[0];
+const add=(x,polys,mat,note)=>{if(!x)return;M.push({code:x.c,desc:x.d,mat,polys,group:x.c,ctx:false});shown[x.c]=(shown[x.c]||0)+1};
+const ctx=(polys,name,mat)=>M.push({code:'',desc:name,mat:mat||'ctx',polys,group:'',ctx:true});
+const R=5.6;/* pole radius (estimated) */
+ctx(cyl([0,-160,0],[0,0,0],R,R*.94,18,true),'Pole (size and height estimated; not in the list)','ctx');
+const arms=by('arm'),armQ=qty('arm');const A=arms.length?parseArm(arms[0].d):null;const nArm=Math.min(armQ,2);
+const topPin=one('toppin'),topPinLen=topPin?(num((topPin.d.match(/(\d+)"/)||[])[1])||20):0;
+const yTop=topPin&&nArm?-26:-8;const yA=nArm?yTop:0;const armZ=s=>s*(R+(A?A.th:3.6)/2);
+/* crossarms */
+for(let i=0;i<nArm;i++){const s=i?-1:1,z=armZ(s);add(arms[0],box([0,yA,z],[A.len,A.ht,A.th]),'wood');}
+const e=A?A.len/2-4:0;
+const lin=(k,a,b)=>k<=1?[b]:Array.from({length:k},(_,i)=>a+(b-a)*i/(k-1));
+/* pole-top pin + insulator */
+const pinList=[];
+if(topPin){add(topPin,cyl([0,-8,0],[0,topPinLen-8,0],.55,.55,8),'steel');}
+const nIns=qty('pinins');let placedIns=0;const insIt=one('pinins');
+const conductors=[];
+const yPin=yA+(A?A.ht/2:0);
+if(topPin&&insIt){const base=topPinLen-8-7.2+2;add(insIt,pinIns(0,base,0),'porc');placedIns++;conductors.push([0,base+6.3]);}
+/* crossarm pins + insulators */
+const xp=one('xpin'),fq=qty('xpin');
+if(xp&&nArm){const per=Math.ceil(fq/nArm);let left=fq;for(let i=0;i<nArm&&left>0;i++){const s=i?-1:1,z=armZ(s),k=Math.min(per,left);left-=k;lin(k,-e,e).forEach(x=>{add(xp,cyl([x,yA-A.ht/2-2,z],[x,yA+A.ht/2+7,z],.5,.5,8),'steel');
+if(insIt&&placedIns<nIns){add(insIt,pinIns(x,yA+A.ht/2+2,z),'porc');placedIns++;conductors.push([x,yA+A.ht/2+2+6.3,z])}})}}
+else if(!topPin&&insIt&&nIns){ /* pin insulator with no pole-top pin or crossarm pin listed: put on pole top */ add(insIt,pinIns(0,0,0),'porc');placedIns++;conductors.push([0,6.3]);}
+conductors.forEach(c=>ctx(cyl([c[0],c[1],(c[2]||0)-75],[c[0],c[1],(c[2]||0)+75],.5,.5,6,true),'Primary conductor (not in the list; shown for context)','wire'));
+/* braces */
+const br=by('brace');if(br.length&&nArm){const b=br[0],q=b.q,span=(b.d.match(/(\d+)"\s*span/i)||[])[1],len=+(b.d.match(/(\d+)"/)||[])[1]||28;let run=span?(+span/2-R):len/Math.SQRT2;let arr=[];
+for(let i=0;i<q;i++){const sx=i%2?1:-1,ar=(q>=4&&i>=2)?-1:1;arr.push([sx,ar])}
+arr.forEach(([sx,ar])=>{const z=ar*(R+A.th+1);const a=[sx*(R+run),yA-1,z],c=[sx*(R+.5),yA-1-run,z];add(b,beam(a,c,3,1.5,[0,0,1]),'wood')})}
+/* suspension strings and deadend hardware */
+const sus=one('susp'),dP=qty('dendP'),dN=qty('dendN');let sP=dP,sN=dN;if(sus&&sP+sN===0)sP=sus.q;
+const dir=i=>(i%2===0?1:-1);
+if(sus){const yP=nArm?yA:-4;let pts=opt.oneDir?sP:Math.ceil(sP/2);const xs=nArm?lin(pts,-e,e):[0];for(let i=0;i<sP;i++){const x=xs[opt.oneDir?i:Math.floor(i/2)]??0,d=opt.oneDir?1:dir(i),z0=(nArm?armZ(1)+A.th/2:R)*1;const a=[x,yP,nArm?(d>0?armZ(1)+A.th/2:-(armZ(1)+A.th/2)):d*R];
+add(sus,discString(a,[0,0,d],1,5),'porc');const s=one('shackle');const eb=one('ebolt');const hw=s||eb;if(hw&&i<hw.q)add(hw,box([x,yP,a[2]-d*1],[1.6,2.4,2]),'steel');
+const dp=one('dendP');if(dp&&i<dp.q)add(dp,box([x,yP,a[2]+d*7.8],[3,2.4,3.6]),'steel');conductors.length||0;ctx(cyl([x,yP,a[2]+d*9],[x,yP,a[2]+d*70],.5,.5,6,true),'Conductor (not in the list; context)','wire')}
+const yN=(nArm?yA:-4)-36;for(let i=0;i<sN;i++){const d=dir(i),a=[0,yN,d*R];add(sus,discString(a,[0,0,d],1,5),'porc');const dn=one('dendN');if(dn&&i<dn.q)add(dn,box([0,yN,a[2]+d*7.8],[3,2.4,3.6]),'steel');ctx(cyl([0,yN,a[2]+d*9],[0,yN,a[2]+d*70],.5,.5,6,true),'Neutral conductor (not in the list; context)','wire')}}
+/* neutral support */
+const yn=(nArm?yA:(topPin?-4:-4))-36-(sus?36:0);const nb=one('nbr'),cb=one('cbr'),sp=one('spool'),spc=one('spacer');
+if(nb){add(nb,box([-(R+5),yn,0],[10,1.5,3]),'steel');if(!sp&&!cb){add(nb,pinIns(-(R+9),yn+.75,0),'porc')}ctx(cyl([-(R+9),yn+7,-60],[-(R+9),yn+7,60],.45,.45,6,true),'Neutral conductor (not in the list; context)','wire')}
+if(cb){add(cb,box([0,yn,R+2],[3,4,4]),'steel')}
+if(sp){const sx=nb?-(R+9):0,sz=nb?0:R+5;add(sp,cyl([sx-1.8,yn+(nb?.75:0),sz],[sx+1.8,yn+(nb?.75:0),sz],1.8,1.8,12,true),'porc');ctx(cyl([sx,yn+(nb?3:2.6),-60],[sx,yn+(nb?3:2.6),60],.45,.45,6,true),'Neutral conductor (not in the list; context)','wire')}
+if(spc){for(let i=0;i<Math.min(spc.q,2);i++)add(spc,cyl([(i?1:-1)*1.5,yn+1,R+4],[(i?1:-1)*1.5,yn+1,R+5.5],.4,.4,8),'steel')}
+/* bolts and hardware: estimated slots */
+const bolts=it.filter(x=>x.k==='bolt'||x.k==='ebolt'),slots=[];
+for(let i=0;i<nArm;i++)slots.push({x:0,y:yA,s:i?-1:1,th:A.th});
+if(nArm){[-1,1].forEach(sx=>slots.push({x:sx*(e-8),y:yA,s:1,th:A.th,armOnly:1}))}
+slots.push({x:0,y:yn+10,s:1,th:0});slots.push({x:0,y:yn-12,s:1,th:0});slots.push({x:0,y:yn-24,s:1,th:0});
+let si=0;const pool={wsq:by('wsq').reduce((a,x)=>a+x.q,0),wsp:qty('wsp'),wrd:qty('wrd'),nut:qty('nut')};
+const pickW=k=>{const x=one(k);if(x&&pool[k]>0){pool[k]--;return x}return null};
+bolts.forEach(b=>{for(let i=0;i<b.q&&si<slots.length;i++,si++){const s=slots[si],z0=s.armOnly?(R+s.th+2.5):(-R-1.6),z1=R+(s.th||0)+(s.th?1.6:1.6)+(s.armOnly?0:s.th?0:0);const zs=s.armOnly?R:-R;const zf=R+s.th+2.2;
+const a=[s.x,s.y,s.s*(s.armOnly?R:-R)-s.s*(s.th?R*.0:0)];const back=s.s>0?-R-1.2:R+1.2,front=s.s>0?R+s.th+1.8:-(R+s.th+1.8);const p0=[s.x,s.y,s.armOnly?(s.s*(R-1)):back],p1=[s.x,s.y,front];
+add(b,cyl(p0,p1,.31,.31,8),'steel');add(b,box([s.x,s.y,p0[2]-Math.sign(front-p0[2])*.3],[1.3,1.3,.6]),'steel');
+if(b.k==='ebolt')add(b,cyl([s.x-1.2,s.y,front],[s.x+1.2,s.y,front+Math.sign(front)*.3],1.5,1.5,10),'steel');
+let zz=front;const dirz=Math.sign(front)||1;[['wsq'],['wsp'],['nut']].forEach(([k])=>{const w=pickW(k);if(!w)return;if(k==='nut')add(w,cyl([s.x,s.y,zz],[s.x,s.y,zz+dirz*.7],.7,.7,6),'steel');else add(w,box([s.x,s.y,zz+dirz*.1],[k==='wsq'?2.25:1.1,k==='wsq'?2.25:1.1,.2]),'steel');zz+=dirz*(k==='nut'?.7:.25)})}});
+const lag=one('lag');if(lag)for(let i=0;i<Math.min(lag.q,4);i++){const y=(nArm?yA-12:-14)-(i>>1)*6,x=(i%2?1:-1)*1.5;add(lag,cyl([x,y,R+1.5],[x,y,R-3],.25,.25,6),'steel')}
+const skipped=it.filter(x=>x.k==='skip'||(shown[x.c]===undefined&&x.q>0)).map(x=>x.c);
+return{meshes:M,shown,skipped:[...new Set(skipped)],items:it,armEst:A&&A.est}}
+/* ---------- rendering ---------- */
+function v3Resize(){const v=V3.cv;if(!v)return;const w=v.parentNode.clientWidth||320,h=Math.max(300,Math.min(480,Math.round(w*1.05))),r=Math.min(window.devicePixelRatio||1,2);v.style.width=w+'px';v.style.height=h+'px';v.width=Math.round(w*r);v.height=Math.round(h*r);V3.w=w;V3.h=h;V3.r=r;V3.dirty=true}
+function v3Frame(){V3.raf=0;if(!V3.cv||!V3.cv.offsetParent)return;let moving=false;
+if(V3.tgt){const t=V3.tgt,k=.2;['yaw','pitch','dist','tx','ty','tz'].forEach(a=>{const d=t[a]-V3[a];if(Math.abs(d)>.002*(a==='dist'?50:1)){V3[a]+=d*k;moving=true}else V3[a]=t[a]});if(!moving)V3.tgt=null;V3.dirty=true}
+if(V3.vy||V3.vp){V3.yaw+=V3.vy;V3.pitch=Math.max(-1.5,Math.min(1.5,V3.pitch+V3.vp));V3.vy*=.92;V3.vp*=.92;if(Math.abs(V3.vy)<.0004&&Math.abs(V3.vp)<.0004)V3.vy=V3.vp=0;V3.dirty=true;moving=true}
+if(V3.dirty){v3Draw();V3.dirty=false}if(moving||V3.dirty)v3Kick()}
+function v3Kick(){if(!V3.raf)V3.raf=requestAnimationFrame(v3Frame)}
+function v3Proj(){const cy=Math.cos(V3.yaw),sy=Math.sin(V3.yaw),cp=Math.cos(V3.pitch),sp=Math.sin(V3.pitch),f=Math.min(V3.w,V3.h)*1.25;return{cy,sy,cp,sp,f,cx:V3.w/2,cyy:V3.h/2}}
+function v3Draw(){const c=V3.ctx,P=v3Proj(),r=V3.r;c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,V3.w,V3.h);
+const tr=p=>{const x=p[0]-V3.tx,y=p[1]-V3.ty,z=p[2]-V3.tz;const x1=x*P.cy+z*P.sy,z1=-x*P.sy+z*P.cy;return[x1,y*P.cp-z1*P.sp,y*P.sp+z1*P.cp]};
+const rn=n=>{const x1=n[0]*P.cy+n[2]*P.sy,z1=-n[0]*P.sy+n[2]*P.cy;return[x1,n[1]*P.cp-z1*P.sp,n[1]*P.sp+z1*P.cp]};
+const L=_v.nrm([-.45,.7,.6]),list=[],hl=V3.hl;
+V3.meshes.forEach((m,mi)=>{const base=m._rgb||(m._rgb=hex(MAT[m.mat]||MAT.steel));m.polys.forEach(pl=>{const vs=pl.v.map(tr);const n=rn(pl.n);const c0=vs[0];if(n[0]*(-c0[0])+n[1]*(-c0[1])+n[2]*(V3.dist-c0[2])<=0)return;
+let zs=0;for(const q of vs)zs+=V3.dist-q[2];zs/=vs.length;if(zs<8)return;list.push({vs,n,zs,m,base})})});
+list.sort((a,b)=>b.zs-a.zs);V3.draw=[];
+for(const o of list){const vs=o.vs;c.beginPath();let ok=true;const pts=[];for(let i=0;i<vs.length;i++){const z=V3.dist-vs[i][2];const sx=P.cx+P.f*vs[i][0]/z,sy=P.cyy-P.f*vs[i][1]/z;pts.push([sx,sy]);i?c.lineTo(sx,sy):c.moveTo(sx,sy)}c.closePath();
+const sh=.4+.6*Math.max(0,_v.dot(o.n,L)),dim=hl!==null&&o.m.group!==hl&&!o.m.ctx;const b=o.base;
+c.globalAlpha=o.m.ctx?(hl!==null?.18:.55):(dim?.16:1);c.fillStyle=`rgb(${b[0]*sh|0},${b[1]*sh|0},${b[2]*sh|0})`;c.fill();c.lineWidth=.5;c.strokeStyle=(hl!==null&&o.m.group===hl)?'#ff6a00':'rgba(0,0,0,.28)';c.stroke();
+V3.draw.push({pts,m:o.m})}
+c.globalAlpha=1;
+/* labels */
+if(V3.lab){c.font='600 11px Roboto,system-ui,sans-serif';c.textBaseline='middle';const seen={},used=[];const ord=V3.meshes.filter(m=>m.code);
+const ctr=m=>{if(m._c)return m._c;let s=[0,0,0],n=0;m.polys.forEach(p=>p.v.forEach(q=>{s[0]+=q[0];s[1]+=q[1];s[2]+=q[2];n++}));return m._c=[s[0]/n,s[1]/n,s[2]/n]};
+ord.forEach(m=>{if(seen[m.code]&&hl!==m.code)return;const q=tr(ctr(m)),z=V3.dist-q[2];if(z<10)return;const x=P.cx+P.f*q[0]/z,y=P.cyy-P.f*q[1]/z;if(used.some(u=>Math.abs(u[0]-x)<22&&Math.abs(u[1]-y)<13))return;seen[m.code]=1;used.push([x,y]);
+const t=m.code,w=c.measureText(t).width+10;c.fillStyle=hl===m.code?'#ff6a00':'rgba(20,24,32,.82)';c.beginPath();c.roundRect?c.roundRect(x-w/2,y-8,w,16,8):c.rect(x-w/2,y-8,w,16);c.fill();c.fillStyle='#fff';c.textAlign='center';c.fillText(t,x,y+.5)})}}
+const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+function v3Pick(x,y){for(let i=V3.draw.length-1;i>=0;i--){const d=V3.draw[i];if(d.m.ctx)continue;const p=d.pts;let ins=false;for(let a=0,b=p.length-1;a<p.length;b=a++){if((p[a][1]>y)!==(p[b][1]>y)&&x<(p[b][0]-p[a][0])*(y-p[a][1])/(p[b][1]-p[a][1])+p[a][0])ins=!ins}if(ins)return d.m.group}return null}
+function v3Go(t,anim=true){if(anim){V3.tgt=Object.assign({yaw:V3.yaw,pitch:V3.pitch,dist:V3.dist,tx:V3.tx,ty:V3.ty,tz:V3.tz},t);v3Kick()}else{Object.assign(V3,t);V3.dirty=true;v3Kick()}}
+const V3VIEW={front:{yaw:0,pitch:0},back:{yaw:Math.PI,pitch:0},left:{yaw:-Math.PI/2,pitch:0},right:{yaw:Math.PI/2,pitch:0},top:{yaw:0,pitch:1.5},bottom:{yaw:0,pitch:-1.5}};
+function v3View(k){V3.vy=V3.vp=0;let y=V3.yaw;const t=V3VIEW[k];/* shortest turn */let d=t.yaw-y;d=Math.atan2(Math.sin(d),Math.cos(d));v3Go({yaw:y+d,pitch:t.pitch})}
+function v3Reset(){V3.vy=V3.vp=0;let d=-.55-V3.yaw;d=Math.atan2(Math.sin(d),Math.cos(d));{const c=(V3.model&&V3.model.cam)||{};v3Go({yaw:V3.yaw+d,pitch:c.pitch||.3,dist:c.dist||250,tx:0,ty:c.ty!==undefined?c.ty:-38,tz:0})}}
+function v3Zoom(f){v3Go({dist:Math.min(900,Math.max(40,(V3.tgt?V3.tgt.dist:V3.dist)*f))})}
+function v3Hl(code){V3.hl=(V3.hl===code?null:code);v3Info();V3.dirty=true;v3Kick()}
+function v3Toggle(){V3.lab=!V3.lab;$('#v3lab').classList.toggle('pri',V3.lab);V3.dirty=true;v3Kick()}
+function v3Info(){const el=$('#v3info');if(!el||!V3.model)return;const m=V3.model,h=V3.hl;
+const chips=m.items.filter(x=>x.k!=='none').map(x=>{const on=m.shown[x.c]!==undefined,cls=(h===x.c?' pri':'');return `<button class="chip sm${cls}" ${on?'':'style="opacity:.55"'} onclick="v3Hl('${x.c}')"><b class="code">${esc(x.c)}</b>${x.q?' ×'+x.q:''}${on?'':' · not shown'}</button>`}).join(' ');
+let det='';if(h){const x=m.items.find(y=>y.c===h);if(x)det=`<div class="card" style="margin:8px 0"><b class="code">${esc(x.c)}</b> — ${esc(x.d)} <span class="mut">(qty ${x.q||'as listed'})</span><br><span class="mut">${m.generic?'Generic part: name and count are <b>assumed from the plate title</b> (no list was transcribed). Position':'Quantity and description: from the materials list. Position'} and shape in 3D: ${m.shown[x.c]!==undefined?'estimated'+(x.k==='arm'||x.k==='brace'?' (size from list)':''):'<b>not modelled</b>'}.</span></div>`}
+el.innerHTML=`<div class="chips" style="margin:8px 0">${chips}</div>${det}`}
+/* ---------- generic models for plates with no typed list (built from the plate title only) ---------- */
+function gText(n){let t=listsOf(n).map(L=>L.title||'').join(' ')+' '+(n.label||''),sib=null;
+if(n.p<151&&!/phase|circuit/i.test(t)){const b=((n.label||'').match(/^[A-Z]+\d+/)||[])[0];if(b){const s=D.plates.find(q=>q.p<151&&q.p!==n.p&&q.g===n.g&&(q.label===b||q.label.indexOf(b+'-')===0)&&listsOf(q).some(L=>L.title&&/phase|circuit/i.test(L.title)));if(s){t+=' '+listsOf(s).map(L=>L.title||'').join(' ');sib=s.label}}}
+return{t:t.toLowerCase(),sib}}
+function gPh(t,n){if(/double circuit/.test(t)||n.g==='DC')return'dc';if(/(^|[^a-z])(3|three)[\s-]*phase/.test(t))return 3;if(/(^|[^a-z])(2|two)[\s-]*phase/.test(t))return 2;if(/(^|[^a-z])(1|single)[\s-]*phase/.test(t))return 1;
+const c=(n.label||'').trim()[0];return {A:1,B:2,C:3}[c]||(n.g==='A'?1:n.g==='B'?2:n.g==='C'?3:0)}
+function gKind(n,t){const l=(n.label||'').toLowerCase();if(/not read|list page|landscape sheet|table|notes|not readable|blank/.test(l)&&!/^[a-z]\d/.test(l))return null;if(/not read|list page|list\/notes/.test(l))return null;
+if(n.g==='E')return/guy/.test(t)?'E':null;if(n.g==='F')return'F';if(n.g==='G')return/transformer/.test(t)&&!/notes|polarity/.test(t)?'G':null;
+if('A,B,C,DC,P'.split(',').includes(n.g))return'L';return null}
+function gItems(ph,dead,dbl,arm){const it=[],P=(c,d,q)=>it.push({code:c,desc:d,qty:String(q)});const nph=ph==='dc'?6:ph;
+if(dead){const an=ph==='dc'?2:((arm||nph>1)?1:0),q=nph*(dbl?2:1);if(an)P('ARM','Crossarm (size not given)',an);P('INS','Insulator, suspension',q);P('DE','Deadend assembly, primary',q);P('SH','Shackle, anchor',q)}
+else if(ph==='dc'){P('ARM','Crossarm (size not given)',2);P('PIN','Crossarm pin, steel',6);P('INS','Insulator, pin type',6);P('BR','Brace, wood, 28"',4)}
+else if(ph===1){if(arm||dbl){P('ARM','Crossarm (size not given)',1);P('PIN','Crossarm pin, steel',dbl?2:1);P('INS','Insulator, pin type',dbl?2:1)}else{P('TP','Pole top pin',1);P('INS','Insulator, pin type',1)}}
+else if(ph===2){const a=dbl?2:1;P('ARM','Crossarm (size not given)',a);P('PIN','Crossarm pin, steel',2*a);P('INS','Insulator, pin type',2*a);P('BR','Brace, wood, 28"',2*a)}
+else if(ph===3){const a=dbl?2:1;P('TP','Pole top pin',1);P('ARM','Crossarm (size not given)',a);P('PIN','Crossarm pin, steel',2*a);P('INS','Insulator, pin type',1+2*a);P('BR','Brace, wood, 28"',2*a)}
+return it}
+function gModel(items,fn,cam){const M=[],shown={};const it=items.map(x=>({c:x.code,d:x.desc,q:+x.qty||0,k:'gen'}));
+const A=(code,polys,mat)=>{const x=it.find(y=>y.c===code);M.push({code,desc:x?x.d:code,mat,polys,group:code,ctx:false});shown[code]=(shown[code]||0)+1};
+const C=(polys,name,mat)=>M.push({code:'',desc:name,mat:mat||'ctx',polys,group:'',ctx:true});fn(A,C);return{meshes:M,shown,skipped:[],items:it,cam}}
+function gGuy(t){const over=/overhead/.test(t),cnt=/four/.test(t)?4:/three/.test(t)?3:/double/.test(t)?2:1,bolt=/through bolt/.test(t),arm=/crossarm/.test(t),R=5.6,gy=-150,ya=-30;
+const its=[{code:'GUY',desc:(over?'Overhead guy wire':'Down guy wire'),qty:cnt}];if(!over)its.push({code:'ANC',desc:'Guy anchor (type not given)',qty:cnt});its.push(bolt?{code:'BOLT',desc:'Through bolt with guy attachment',qty:cnt}:{code:'ATT',desc:'Guy attachment (wrapped type)',qty:cnt});if(arm)its.push({code:'ARM',desc:'Crossarm (size not given)',qty:1});
+return gModel(its,(A,C)=>{C(cyl([0,-160,0],[0,0,0],R,R*.94,18,true),'Pole (height estimated)','ctx');C(box([0,gy-1,0],[300,2,300]),'Ground (estimated)','ctx');
+if(arm)A('ARM',box([0,-8,R+1.8],[96,4.6,3.6]),'wood');
+const dirs=[[1,0],[-1,0],[0,1],[0,-1]].slice(0,cnt);
+dirs.forEach(([dx,dz],i)=>{const y=ya-i*4,a=[dx*R,y,dz*R];
+if(bolt)A('BOLT',cyl([dx*(R+2),y,dz*(R+2)],[-dx*(R+2),y,-dz*(R+2)],.4,.4,8),'steel');else A('ATT',cyl([0,y-1,0],[0,y+1,0],R+.4,R+.4,18,false),'steel');
+if(over){const b=[dx*210,y-8,dz*210];if(i===0)C(cyl([dx*210,-160,dz*210],[dx*210,0,dz*210],R,R*.94,16,true),'Second pole (estimated)','ctx');A('GUY',cyl(a,b,.5,.5,6,true),'wire')}
+else{const g=[dx*95,gy,dz*95],d=_v.nrm(_v.sub(g,a));A('GUY',cyl(a,g,.5,.5,6,true),'wire');const e=_v.add(g,_v.mul(d,55));A('ANC',cyl(g,e,.8,.8,8,true),'steel');A('ANC',box(e,[15,15,2],d,[0,1,0].map((v,k)=>k===1?1:0),_v.nrm(_v.cross(d,[0,1,0]))),'steel')}})},{dist:420,ty:-80,pitch:.22})}
+function gAnchor(t){const ty=/log/.test(t)?'log':/rock/.test(t)?'rock':/swamp/.test(t)?'swamp':/service/.test(t)?'service':'line';
+const nm={log:'Log anchor (buried log)',rock:'Rock anchor (into rock)',swamp:'Swamp anchor (plates)',service:'Service anchor',line:'Line anchor (plate)'}[ty];
+const its=[{code:'ROD',desc:'Anchor rod with eye',qty:1},{code:'ANC',desc:nm,qty:1}];
+return gModel(its,(A,C)=>{C(box([0,-1,0],[240,2,240]),'Ground surface (estimated)','ctx');const eye=[-25,20,0],d=_v.nrm([.5,-.866,0]),end=_v.add(eye,_v.mul(d,100));
+A('ROD',cyl(eye,end,.8,.8,8,true),'steel');A('ROD',cyl([eye[0]-1,eye[1]+1.5,0],[eye[0]+1,eye[1]+1.5,0],2.6,2.6,12,false),'steel');
+if(ty==='log')A('ANC',cyl([end[0],end[1],-26],[end[0],end[1],26],5.5,5.5,14,true),'wood');
+else if(ty==='rock')A('ANC',box(end,[26,26,12]),'dark');
+else if(ty==='swamp'){A('ANC',box(end,[32,32,2]),'steel');A('ANC',box([end[0]+2,end[1]+6,0],[32,32,2]),'steel')}
+else A('ANC',box(end,[ty==='service'?10:16,ty==='service'?10:16,2]),'steel');
+C(cyl(eye,[eye[0]-80,eye[1]+140,0],.5,.5,6,true),'Guy wire (context)','wire')},{dist:260,ty:-25,pitch:.2})}
+function gBuild(n){const {t,sib}=gText(n),k=gKind(n,t);if(!k)return null;let model,how='';
+if(k==='E'){model=gGuy(t)}else if(k==='F'){model=gAnchor(t)}
+else{const ph=gPh(t,n);if(!ph&&k!=='G')return null;const dead=/dead\s*-?\s*end|large angle/.test(t),dbl=/double/.test(t)&&ph!=='dc',arm=/crossarm|\barm\b/.test(t);
+const items=gItems(ph||1,dead,dbl,arm);model=build3D(items.map(x=>({code:x.code,desc:x.desc,qty:x.qty})),{oneDir:dead&&!dbl});model.items.forEach(x=>{x.k=x.k||'gen'});
+if(k==='G'){const plat=/platform/.test(t),tq=plat?3:1;const tk=gModel([{code:'TK',desc:'Transformer (size not given)',qty:tq},{code:'CO',desc:'Fuse cutout',qty:tq}],(A,C)=>{
+if(plat){C(cyl([-48,-160,0],[-48,0,0],5.6,5.2,16,true),'Pole (estimated)','ctx');C(cyl([48,-160,0],[48,0,0],5.6,5.2,16,true),'Pole (estimated)','ctx');C(box([0,-110,0],[120,4,50]),'Platform (estimated)','ctx');for(let i=0;i<3;i++){const x=(i-1)*34;A('TK',cyl([x,-108,0],[x,-78,0],9.5,9.5,18,true),'dark');A('CO',box([x,-72,-8],[3,14,3]),'porc')}}
+else{A('TK',cyl([0,-135,17],[0,-105,17],9.5,9.5,18,true),'dark');A('TK',cyl([0,-105,17],[0,-101,17],2,2,8,true),'steel');A('CO',box([-9,-95,8],[3,14,3]),'porc')}});
+model.meshes=plat?tk.meshes:model.meshes.concat(tk.meshes);model.items=plat?tk.items:model.items.concat(tk.items);model.shown=plat?tk.shown:Object.assign({},model.shown,tk.shown);if(plat)model.cam={dist:330,ty:-90,pitch:.25};else model.cam={dist:330,ty:-75}}
+how=k==='G'&&/platform/.test(t)?'transformer platform':(ph==='dc'?'double circuit':ph?ph+'-phase':'')+' · '+(dead?'deadend':'tangent')+(dbl?' · double':'');}
+model.generic=true;model.how=how;model.sib=sib;model.ttl=t.replace(/\s+/g,' ').trim().slice(0,140);return model}
+
+function v3Load(n){const holder=$('#v3body');if(!holder)return;V3.p=n.p;const asm=assemblyItems(n);let model,a=null,gm=null;
+if(asm.length){V3.asm=Math.min(V3.asm,asm.length-1);a=asm[V3.asm];model=build3D(a.items)}else{gm=gBuild(n);model=gm}
+if(!model){V3.model=null;V3.meshes=[];$('#v3wrap').style.display='none';holder.innerHTML=`<div class="warn"><b>No 3D model for this plate.</b> This page is not a single structure drawing with a readable title or list (it is a guide, notes, list page, table, or an unreadable/blank sheet), so there is nothing reliable to build a model from. Use the <b>Drawing</b> tab.</div>`;return}
+$('#v3wrap').style.display='';V3.model=model;V3.meshes=model.meshes;V3.hl=null;
+if(model.cam){V3.camC=1;v3Go(model.cam,false)}else if(V3.camC){V3.camC=0;v3Go({dist:250,ty:-38,tx:0,tz:0,pitch:.3},false)}
+let sel='',ban='';
+if(a){sel=asm.length>1?`<label class="mut">Assembly <select onchange="V3.asm=+this.value;v3Load(plateByP[CURP])">${asm.map((x,i)=>`<option value="${i}" ${i===V3.asm?'selected':''}>${esc(x.id)}</option>`).join('')}</select></label>`:`<span class="mut">Assembly <b>${esc(a.id)}</b></span>`;
+const notShown=model.items.filter(x=>model.shown[x.c]===undefined&&x.q>0);
+ban=`<div class="warn" style="margin:0 0 8px"><b>Interpretation from the materials list.</b> Which parts exist and how many come from the list (PDF p. ${esc(String(a.page||''))}); crossarm, brace and pole-top-pin sizes are used where the list gives them. <b>Positions, spacing, shapes, the pole and conductors are estimated</b> (the scanned drawing has no machine-readable dimensions), so compare with the Drawing tab. ${notShown.length?`Not modelled: ${notShown.map(x=>'<span class="code">'+esc(x.c)+'</span>').join(', ')} (see chips).`:''}</div>`}
+else{ban=`<div class="warn" style="margin:0 0 8px"><b>Generic model, not from a materials list.</b> No list was transcribed for this plate, so this is a <b>typical arrangement built only from the plate title</b> (${esc(model.ttl||n.label)})${model.how?' — read as <b>'+esc(model.how)+'</b>':''}${model.sib?'; title taken from neighbouring plate '+esc(model.sib):''}. Part names, counts, sizes and positions are <b>assumptions</b>; the real plate can differ. Use the <b>Drawing</b> tab as the reference.</div>`}
+holder.innerHTML=ban+sel+`<div id="v3info"></div>`;v3Info();V3.dirty=true;v3Kick()}
+function init3D(){const wrap=$('#v3');if(!wrap)return;if(!$('#v3cv')){wrap.innerHTML=`<div id="v3wrap"><div class="toolbar"><button class="sm" onclick="v3Zoom(.8)" aria-label="Zoom in">＋</button><button class="sm" onclick="v3Zoom(1.25)" aria-label="Zoom out">−</button><button class="sm" onclick="v3Reset()">⟲ Reset view</button><button class="sm pri" id="v3lab" onclick="v3Toggle()">Labels</button></div>
+<div class="toolbar" style="overflow-x:auto;flex-wrap:nowrap">${['front','back','left','right','top','bottom'].map(k=>`<button class="sm" onclick="v3View('${k}')">${k[0].toUpperCase()+k.slice(1)}</button>`).join('')}</div>
+<div class="v3box"><canvas id="v3cv"></canvas></div><div class="mut" style="font-size:13px">Drag: rotate · two fingers: pinch to zoom and pan · tap a part to highlight it. Front view = looking along the line; the crossarm runs left–right.</div></div><div id="v3body"></div>`;
+V3.cv=$('#v3cv');V3.ctx=V3.cv.getContext('2d');v3Bind();}
+v3Resize();const n=plateByP[CURP];if(n&&V3.p!==n.p||!V3.model&&n)v3Load(n);V3.dirty=true;v3Kick()}
+function v3Bind(){const cv=V3.cv,ptr=new Map();let last=null,moved=0,t0=0,pd=0,mid=null;
+const mid2=()=>{const a=[...ptr.values()];return[(a[0].x+a[1].x)/2,(a[0].y+a[1].y)/2,Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)]};
+cv.addEventListener('pointerdown',e=>{try{cv.setPointerCapture(e.pointerId)}catch(_){}ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});V3.vy=V3.vp=0;V3.tgt=null;if(ptr.size===1){moved=0;t0=Date.now();last={x:e.clientX,y:e.clientY,t:t0}}else if(ptr.size===2){const m=mid2();pd=m[2];mid=m}});
+cv.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId);const dx=e.clientX-o.x,dy=e.clientY-o.y;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+if(ptr.size===1){moved+=Math.abs(dx)+Math.abs(dy);V3.yaw+=dx*.0085;V3.pitch=Math.max(-1.5,Math.min(1.5,V3.pitch+dy*.0085));const now=Date.now();V3.vy=dx*.0085*.6;V3.vp=dy*.0085*.6;V3.dirty=true;v3Kick()}
+else if(ptr.size===2){const m=mid2();moved+=99;if(pd>0)V3.dist=Math.min(900,Math.max(40,V3.dist*pd/m[2]));pd=m[2];const P=v3Proj(),k=V3.dist/P.f,ddx=m[0]-mid[0],ddy=m[1]-mid[1];mid=m;
+const right=[P.cy,0,P.sy],up=[P.sy*P.sp,P.cp,-P.cy*P.sp];V3.tx+=(-right[0]*ddx+up[0]*ddy)*k;V3.ty+=(-right[1]*ddx+up[1]*ddy)*k;V3.tz+=(-right[2]*ddx+up[2]*ddy)*k;V3.vy=V3.vp=0;V3.dirty=true;v3Kick()}});
+const up=e=>{if(!ptr.has(e.pointerId))return;ptr.delete(e.pointerId);if(ptr.size===0){if(moved<8&&Date.now()-t0<350){const r=cv.getBoundingClientRect(),g=v3Pick(e.clientX-r.left,e.clientY-r.top);V3.hl=g&&g!==V3.hl?g:null;v3Info();V3.dirty=true;V3.vy=V3.vp=0;v3Kick()}else if(Date.now()-(last?last.t:0)>0&&Math.abs(V3.vy)+Math.abs(V3.vp)>.002){v3Kick()}}else if(ptr.size===1){V3.vy=V3.vp=0}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();v3Zoom(e.deltaY>0?1.12:.89)},{passive:false});
+window.addEventListener('resize',()=>{if(V3.cv&&V3.cv.offsetParent){v3Resize();v3Kick()}})}
+
 function hotHTML(p){const hs=D.hs[p]||[];return hs.map((h,i)=>{const w=Math.max(22,h[0].length*7+16);return `<div class="hs show" data-i="${i}" style="left:${h[1]/8.5}%;top:${h[2]/11}%;width:${w/8.5}%;height:${20/11}%" title="Click to identify"></div>`}).join('')}
 function setMode(m){MODE=m;const p=+location.hash.split('/')[1];document.querySelectorAll('.hs').forEach(h=>{h.className='hs '+(m==='hid'?'hid':m==='rev'?'rev':'show');h.textContent=m==='hid'?'?':m==='rev'?D.hs[p][+h.dataset.i][0]:''});
 $('#bShow')&&($('#bShow').className='sm'+(m==='show'?' pri':''));$('#bHide')&&($('#bHide').className='sm'+(m==='hid'?' pri':''));$('#tip').style.display='none'}
@@ -307,7 +517,7 @@ parts.forEach(c=>{const ds=descFor(p,c);t+=`<li><span class="code">${esc(c)}</sp
 $('#tip').innerHTML=t+'</ul>';$('#tip').style.display='block';
 PR.id['p'+p+':'+i]=(PR.id['p'+p+':'+i]||0)+1;save()}
 let SLIDE=null,AUTO=null;let ROTA=0;function rotImg(){const p=CURP;const im=document.querySelector('#fig img');ROTA=(ROTA+90)%360;const o=new Image();o.onload=()=>{const sw=ROTA%180?o.height:o.width,sh=ROTA%180?o.width:o.height;const c=document.createElement('canvas');c.width=sw;c.height=sh;const x=c.getContext('2d');x.translate(sw/2,sh/2);x.rotate(ROTA*Math.PI/180);x.drawImage(o,-o.width/2,-o.height/2);im.src=c.toDataURL('image/jpeg',.85)};o.src=IMGRAW[p]}
-function pv(v,b){document.querySelector('.viewer').dataset.v=v;b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
+function pv(v,b){document.querySelector('.viewer').dataset.v=v;if(v==='3d')init3D();b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b))}
 function zoom(f){zoomTo(Math.min(5,Math.max(.5,Z*f)))}
 function zoomTo(z){Z=z;$('#sc').classList.toggle('fit',z<=1.01);$('#fig').style.width=(z*100)+'%'}
 function plateInfo(pl){let h='';const ls=listsOf(pl);
